@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<div class="narrow">
+  <div class="card">
+    <div class="row-between">
+      <h1>People</h1>
+      <form class="search" action="/users" method="get">
+        <input type="search" name="q" value="<%= q %>" placeholder="Search people">
+      </form>
+    </div>
+    <% if (!users.length) { %><p class="muted">No one found.</p><% } %>
+    <ul class="user-list">
+      <% users.forEach(function (u) { %>
+        <%- include('../partials/userRow', { user: u, statusMap: statusMap }) %>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+<%- include('../partials/foot') %>

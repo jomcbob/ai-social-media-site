@@ -1,0 +1,9 @@
+<li class="user-row">
+  <a href="/users/<%= user.username %>"><img class="avatar" src="<%= avatarFor(user, 96) %>" alt=""></a>
+  <div class="user-row-info">
+    <a class="name" href="/users/<%= user.username %>"><%= user.displayName %></a>
+    <span class="muted">@<%= user.username %><% if (user.isGuest) { %> · guest<% } %></span>
+    <% if (user.bio) { %><p class="bio"><%= user.bio %></p><% } %>
+  </div>
+  <%- include('followButton', { user: user, status: statusMap[user.id] }) %>
+</li>

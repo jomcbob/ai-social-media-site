@@ -1,0 +1,18 @@
+<%- include('../partials/head') %>
+<div class="auth-card card">
+  <h1 class="brand big">odin<span>book</span></h1>
+  <p class="muted center">Create your account</p>
+  <% if (errors.length) { %>
+    <div class="flash flash-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form action="/signup" method="post" class="stack">
+    <label>Username <input name="username" value="<%= values.username || '' %>" autocomplete="username" required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+"></label>
+    <label>Display name <input name="displayName" value="<%= values.displayName || '' %>" required maxlength="50"></label>
+    <label>Email <span class="muted">(optional — used for your Gravatar)</span> <input type="email" name="email" value="<%= values.email || '' %>" autocomplete="email"></label>
+    <label>Password <input type="password" name="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirm password <input type="password" name="confirm" autocomplete="new-password" required minlength="8"></label>
+    <button class="btn primary block">Sign up</button>
+  </form>
+  <p class="center muted">Already have an account? <a href="/login">Sign in</a></p>
+</div>
+<%- include('../partials/foot') %>

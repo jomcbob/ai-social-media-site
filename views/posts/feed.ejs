@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<div class="layout">
+  <section class="feed">
+    <%- include('../partials/composer') %>
+    <% if (!posts.length) { %>
+      <div class="card empty">
+        <h2>Your feed is empty</h2>
+        <p class="muted">Write your first post, or <a href="/users">find people to follow</a>.</p>
+      </div>
+    <% } %>
+    <% posts.forEach(function (post) { %>
+      <%- include('../partials/post', { post: post }) %>
+    <% }) %>
+    <nav class="pager">
+      <% if (page > 1) { %><a class="btn sm" href="/?page=<%= page - 1 %>">← Newer</a><% } %>
+      <% if (hasMore) { %><a class="btn sm" href="/?page=<%= page + 1 %>">Older →</a><% } %>
+    </nav>
+  </section>
+  <aside class="sidebar">
+    <div class="card">
+      <h3>People you may know</h3>
+      <% if (!suggestions.length) { %><p class="muted">No suggestions right now.</p><% } %>
+      <ul class="user-list compact">
+        <% suggestions.forEach(function (u) { %>
+          <%- include('../partials/userRow', { user: u, statusMap: {} }) %>
+        <% }) %>
+      </ul>
+      <a href="/users">See everyone →</a>
+    </div>
+  </aside>
+</div>
+<%- include('../partials/foot') %>

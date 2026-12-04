@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<div class="narrow">
+  <a class="muted" href="/users/<%= profile.username %>">← <%= profile.displayName %></a>
+  <div class="card">
+    <h1><%= heading %></h1>
+    <% if (!users.length) { %><p class="muted">Nobody yet.</p><% } %>
+    <ul class="user-list">
+      <% users.forEach(function (u) { %>
+        <%- include('../partials/userRow', { user: u, statusMap: statusMap }) %>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<div class="narrow">
+  <section class="card profile">
+    <div class="cover"></div>
+    <div class="profile-main">
+      <img class="avatar xl" src="<%= avatarFor(profile, 256) %>" alt="<%= profile.displayName %>'s profile photo">
+      <div class="profile-info">
+        <h1><%= profile.displayName %></h1>
+        <p class="muted">@<%= profile.username %><% if (profile.isGuest) { %> · guest<% } %> · joined <%= profile.createdAt.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></p>
+        <% if (profile.bio) { %><p class="bio"><%= profile.bio %></p><% } %>
+        <div class="counts">
+          <span><strong><%= profile._count.posts %></strong> posts</span>
+          <a href="/users/<%= profile.username %>/followers"><strong><%= profile._count.followers %></strong> followers</a>
+          <a href="/users/<%= profile.username %>/following"><strong><%= profile._count.following %></strong> following</a>
+        </div>
+      </div>
+      <div class="profile-action">
+        <%- include('../partials/followButton', { user: profile, status: followStatus }) %>
+      </div>
+    </div>
+  </section>
+  <% if (isSelf) { %><%- include('../partials/composer') %><% } %>
+  <% if (!posts.length) { %>
+    <div class="card empty"><p class="muted"><%= isSelf ? "You haven't" : profile.displayName + " hasn't" %> posted anything yet.</p></div>
+  <% } %>
+  <% posts.forEach(function (post) { %>
+    <%- include('../partials/post', { post: post }) %>
+  <% }) %>
+</div>
+<%- include('../partials/foot') %>
