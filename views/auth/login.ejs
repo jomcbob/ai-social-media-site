@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<div class="auth-card card">
+  <h1 class="brand big">odin<span>book</span></h1>
+  <p class="muted center">Connect with friends and the world around you.</p>
+  <% if (error) { %><div class="flash flash-error"><%= error %></div><% } %>
+  <form action="/login" method="post" class="stack">
+    <label>Username <input name="username" value="<%= username %>" autocomplete="username" required autofocus></label>
+    <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn primary block">Sign in</button>
+  </form>
+  <div class="divider"><span>or</span></div>
+  <form action="/guest" method="post">
+    <button class="btn block">Continue as guest</button>
+  </form>
+  <p class="center muted">New here? <a href="/signup">Create an account</a></p>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<div class="narrow">
+  <div class="card">
+    <h1>Edit profile</h1>
+    <% if (errors.length) { %>
+      <div class="flash flash-error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+    <% } %>
+    <div class="settings-preview">
+      <img class="avatar xl" src="<%= avatarFor(values, 256) %>" alt="Current profile photo">
+      <p class="muted">Paste an image URL to use as your profile photo. Leave it blank to use your <a href="https://gravatar.com" target="_blank" rel="noopener">Gravatar</a> (based on your email) or a generated identicon.</p>
+    </div>
+    <form action="/settings" method="post" class="stack">
+      <label>Display name <input name="displayName" value="<%= values.displayName %>" required maxlength="50"></label>
+      <label>Bio <textarea name="bio" rows="3" maxlength="280"><%= values.bio %></textarea></label>
+      <label>Profile photo URL <input type="url" name="avatarUrl" value="<%= values.avatarUrl || '' %>" placeholder="https://…"></label>
+      <label>Email <input type="email" name="email" value="<%= values.email || '' %>"></label>
+      <div class="row-end">
+        <a class="btn ghost" href="/users/<%= currentUser.username %>">Cancel</a>
+        <button class="btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('../partials/foot') %>

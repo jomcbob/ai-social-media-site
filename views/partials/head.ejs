@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' · Odin-Book' : 'Odin-Book' %></title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<% if (locals.currentUser) { %>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">odin<span>book</span></a>
+    <nav class="nav">
+      <a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a>
+      <a href="/users" class="<%= path === '/users' ? 'active' : '' %>">People</a>
+      <a href="/requests" class="<%= path === '/requests' ? 'active' : '' %>">Requests<% if (pendingRequestCount) { %><span class="badge"><%= pendingRequestCount %></span><% } %></a>
+    </nav>
+    <div class="me">
+      <a href="/users/<%= currentUser.username %>" class="me-link">
+        <img class="avatar sm" src="<%= avatarFor(currentUser, 64) %>" alt="">
+        <span><%= currentUser.displayName %></span>
+      </a>
+      <form action="/logout" method="post"><button class="btn ghost sm">Sign out</button></form>
+    </div>
+  </div>
+</header>
+<% } %>
+<main class="<%= locals.currentUser ? 'container' : 'auth-container' %>">
+<% if (locals.flash) { %>
+  <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+<% } %>

@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<div class="narrow">
+  <div class="card">
+    <h1>Follow requests</h1>
+    <% if (!incoming.length) { %><p class="muted">No pending requests.</p><% } %>
+    <ul class="user-list">
+      <% incoming.forEach(function (r) { %>
+        <li class="user-row">
+          <a href="/users/<%= r.follower.username %>"><img class="avatar" src="<%= avatarFor(r.follower, 96) %>" alt=""></a>
+          <div class="user-row-info">
+            <a class="name" href="/users/<%= r.follower.username %>"><%= r.follower.displayName %></a>
+            <span class="muted">@<%= r.follower.username %> · <%= timeAgo(r.createdAt) %></span>
+          </div>
+          <div class="btn-group">
+            <form action="/requests/<%= r.followerId %>/accept" method="post"><button class="btn sm primary">Accept</button></form>
+            <form action="/requests/<%= r.followerId %>/decline" method="post"><button class="btn sm">Decline</button></form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Sent requests</h2>
+    <% if (!outgoing.length) { %><p class="muted">You have no outstanding requests.</p><% } %>
+    <ul class="user-list">
+      <% outgoing.forEach(function (r) { %>
+        <%- include('../partials/userRow', { user: r.following, statusMap: { [r.followingId]: 'PENDING' } }) %>
+      <% }) %>
+    </ul>
+  </div>
+</div>
+<%- include('../partials/foot') %>

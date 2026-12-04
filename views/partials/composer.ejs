@@ -1,0 +1,10 @@
+<form class="card composer" action="/posts" method="post">
+  <img class="avatar" src="<%= avatarFor(currentUser, 96) %>" alt="">
+  <div class="composer-body">
+    <textarea name="content" rows="3" maxlength="1000" placeholder="What's on your mind, <%= currentUser.displayName.split(' ')[0] %>?" required></textarea>
+    <div class="composer-actions">
+      <input type="url" name="imageUrl" placeholder="Image URL (optional)">
+      <button class="btn primary">Post</button>
+    </div>
+  </div>
+</form>

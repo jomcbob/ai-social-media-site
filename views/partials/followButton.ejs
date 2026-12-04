@@ -1,0 +1,9 @@
+<% if (user.id === currentUser.id) { %>
+  <a class="btn sm" href="/settings">Edit profile</a>
+<% } else if (status === 'ACCEPTED') { %>
+  <form action="/users/<%= user.id %>/unfollow" method="post"><button class="btn sm following" data-hover="Unfollow">Following</button></form>
+<% } else if (status === 'PENDING') { %>
+  <form action="/users/<%= user.id %>/unfollow" method="post"><button class="btn sm pending" title="Cancel request">Requested</button></form>
+<% } else { %>
+  <form action="/users/<%= user.id %>/follow" method="post"><button class="btn sm primary">Follow</button></form>
+<% } %>

@@ -1,0 +1,49 @@
+<article class="card post" id="post-<%= post.id %>">
+  <header class="post-head">
+    <a href="/users/<%= post.author.username %>"><img class="avatar" src="<%= avatarFor(post.author, 96) %>" alt=""></a>
+    <div class="post-meta">
+      <a class="name" href="/users/<%= post.author.username %>"><%= post.author.displayName %></a>
+      <span class="muted">@<%= post.author.username %> · <a class="muted" href="/posts/<%= post.id %>" title="<%= post.createdAt.toLocaleString() %>"><%= timeAgo(post.createdAt) %></a></span>
+    </div>
+    <% if (post.authorId === currentUser.id) { %>
+      <form action="/posts/<%= post.id %>/delete" method="post" onsubmit="return confirm('Delete this post?')">
+        <button class="btn ghost sm" title="Delete post">Delete</button>
+      </form>
+    <% } %>
+  </header>
+  <p class="post-content"><%= post.content %></p>
+  <% if (post.imageUrl) { %>
+    <img class="post-image" src="<%= post.imageUrl %>" alt="" loading="lazy">
+  <% } %>
+  <div class="post-stats">
+    <form class="like-form" action="/posts/<%= post.id %>/like" method="post">
+      <button class="like-btn <%= post.likedByViewer ? 'liked' : '' %>" aria-pressed="<%= post.likedByViewer %>">
+        <span class="heart"><%= post.likedByViewer ? '♥' : '♡' %></span>
+        <%= post.likeCount %> <%= post.likeCount === 1 ? 'like' : 'likes' %>
+      </button>
+    </form>
+    <span class="muted"><%= post.commentCount %> <%= post.commentCount === 1 ? 'comment' : 'comments' %></span>
+  </div>
+  <section class="comments">
+    <% post.comments.forEach(function (c) { %>
+      <div class="comment">
+        <a href="/users/<%= c.author.username %>"><img class="avatar xs" src="<%= avatarFor(c.author, 48) %>" alt=""></a>
+        <div class="comment-body">
+          <a class="name" href="/users/<%= c.author.username %>"><%= c.author.displayName %></a>
+          <span class="muted"><%= timeAgo(c.createdAt) %></span>
+          <p><%= c.content %></p>
+        </div>
+        <% if (c.authorId === currentUser.id || post.authorId === currentUser.id) { %>
+          <form action="/comments/<%= c.id %>/delete" method="post">
+            <button class="link-btn muted" title="Delete comment">✕</button>
+          </form>
+        <% } %>
+      </div>
+    <% }) %>
+    <form class="comment-form" action="/posts/<%= post.id %>/comments" method="post">
+      <img class="avatar xs" src="<%= avatarFor(currentUser, 48) %>" alt="">
+      <input name="content" maxlength="500" placeholder="Write a comment…" required>
+      <button class="btn sm">Reply</button>
+    </form>
+  </section>
+</article>
