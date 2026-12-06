@@ -1,4 +1,5 @@
 # Odin-Book
+My first time ever using an AI agent to make a project with me
 
 A social media site (The Odin Project's final Node project): users, profiles, posts, follow requests, likes and comments.
 
